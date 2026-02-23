@@ -118,6 +118,7 @@
             <a href="#session-16" class="nav-btn">S16</a>
             <a href="#session-17" class="nav-btn">S17</a>
             <a href="#session-18" class="nav-btn">S18</a>
+            <a href="#session-19" class="nav-btn">S19</a>
             <a href="#future-notes" class="nav-btn">Future</a>
         </div>
     </header>
@@ -894,11 +895,47 @@
         </ul>
     </div>
 
+    <div id="session-19" class="session">
+        <h2>Session Nineteen: January 29, 2026</h2>
+        <p>Major milestone: completed initialise-completion flow with one-way progression system, plus repository ownership transfer and project organisation.</p>
+
+        <h3>Initialise-Completion Flow Implementation</h3>
+        <ul>
+            <li><strong>Final Mission Detection</strong>: Added <code>isLastRemainingMission()</code> function to detect when last available mission is being completed, triggering both level completion and initialisation completion.</li>
+            <li><strong>Enhanced Completion Popup</strong>: Redesigned completion message with smaller, centered title and dual-line button text showing "Continue to" and "Main System" for clearer user guidance.</li>
+            <li><strong>One-Way Progression</strong>: Implemented permanent redirect system - users with <code>initialisationComplete=true</code> are automatically redirected from initialise dashboards (PDI/QSI) to main dashboards (PD/QS), preventing return to initialise mode.</li>
+            <li><strong>Cleaner Completion Logic</strong>: Removed mission-specific text from completion messages and fixed detection logic to trigger when all missions are complete (0 incomplete) or when final mission remains (1 incomplete).</li>
+        </ul>
+
+        <h3>Repository Management & Project Organisation</h3>
+        <ul>
+            <li><strong>Ownership Transfer</strong>: Successfully moved project from <code>andyxwarren/question-server</code> to personal repository <code>aconduct/PU-UI</code> for full ownership control.</li>
+            <li><strong>Project Renaming</strong>: Renamed main working folder from <code>PU-UI</code> to <code>PU-UI-html_ongoing</code> for clearer project identification.</li>
+            <li><strong>Version Control Cleanup</strong>: Resolved git history and remote configuration to ensure clean development workflow.</li>
+        </ul>
+
+        <h3>Development Infrastructure</h3>
+        <ul>
+            <li><strong>Server Options</strong>: Project maintains multiple server options including original Python server (<code>custom_server.py</code>), Express server (<code>server.js</code>), and basic Node.js server (<code>simple-server.js</code>).</li>
+            <li><strong>Package Management</strong>: Basic package.json configuration available for Node.js development, though project primarily runs as static HTML/CSS/JavaScript.</li>
+        </ul>
+
+        <h3>Files Updated</h3>
+        <ul>
+            <li><code>progress_dashboard_initialise.html</code> – Added initialise-completion detection, enhanced popup styling, one-way progression logic (132 lines changed).</li>
+            <li><code>Q_Server_initialise.html</code> – Updated completion message handling and redirect functionality (14 lines changed).</li>
+            <li><code>simple-server.js</code> – Created lightweight Node.js server for local development.</li>
+            <li><code>Q_Serving_Evolution.html</code> – Added Session 19 documentation.</li>
+        </ul>
+
+        <h3>Project Status</h3>
+        <p>The initialise-completion flow represents a major architectural milestone, creating a complete one-way progression system from initialisation to main practice mode. Users now have a clear, guided journey from calibration through to regular practice, with no possibility of accidentally returning to initialise mode. The project remains a pure HTML/CSS/JavaScript application with multiple server options for local development, now fully owned and controlled in a personal repository.</p>
+    </div>
+
     <div id="future-notes" class="session">
         <h2>Future Notes & Considerations</h2>
         <ul>
-            <li><strong>Local Progress Storage</strong>: All mission progress (including initialise calibration) is currently stored in the browser’s localStorage via <code>UserAuth.getProgress()</code>. Changing device, switching browsers, or clearing storage will wipe this data until a cloud persistence option (e.g., Supabase) is implemented.</li>
-            <li><strong>PWA Install Path</strong>: A future enhancement could ship a web app manifest plus service worker so pupils can “Add to Home Screen.” That would let Question Server launch without browser chrome and optionally cache the HTML/CSS/JS for offline sessions, but it’s out-of-scope for the current initialise flow.</li>
+            <li><strong>PWA Install Path</strong>: A future enhancement could ship a web app manifest plus service worker so pupils can "Add to Home Screen." That would let Question Server launch without browser chrome and optionally cache HTML/CSS/JS for offline sessions, but it's out-of-scope for current initialise flow.</li>
         </ul>
     </div>
 
